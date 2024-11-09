@@ -1,4 +1,4 @@
-'use client'
+'use client' // Specifies that this code is meant for the client side in a Next.js application.
 
 import { useEffect, useState } from "react";
 import { CustomerInflow } from "@/components/customerInflow";
@@ -9,7 +9,9 @@ import PageTitle from "@/components/ui/pageTitle";
 import { Activity, User, ChartNoAxesCombined, HandCoins } from "lucide-react";
 import withAuth from '@/app/detail/path/to/withAuth'
 
+// Defines the main Home component
 function Home() {
+  // Initializes a state variable `cardData` for storing card information with default values.
   const [cardData, setCardData] = useState<CardProps[]>([
     {
       label: "Stat Tabs",
@@ -37,14 +39,16 @@ function Home() {
     },
   ]);
 
+  // Effect hook to fetch data from the API and update `cardData`
   useEffect(() => {
     const fetchData = async () => {
       try {
+        // Makes an API call to fetch dashboard data
         const response = await fetch("/api/dashboard-data");
         if (!response.ok) throw new Error("Failed to fetch data");
         const result = await response.json();
 
-        // Format the fetched data
+        // Formats the fetched data to update the `cardData` state
         const formattedData = [
           {
             label: "Stat Tabs",
@@ -78,18 +82,20 @@ function Home() {
 
         setCardData(formattedData);
       } catch (error) {
+        // Logs any errors encountered during the API fetch
         console.error("Error fetching data:", error);
       }
     };
 
     fetchData();
-  }, []);
+  }, []); // Empty dependency array means this will run only once on component mount
 
   return (
     <div className="flex flex-col gap-5 w-full">
       <PageTitle title="Dashboard" />
       <section className="grid w-full grid-cols-1 gap-4 lg:gap-3 gap-x-8 transition-all duration-600 sm:grid-cols-2 lg:grid-cols-4">
         {cardData.map((d, i) => (
+          // Renders each `Card` component with the properties from `cardData`
           <Card
             key={i}
             label={d.label}
@@ -108,5 +114,5 @@ function Home() {
   );
 }
 
-
+// Exports the Home component with an authentication wrapper
 export default withAuth(Home)

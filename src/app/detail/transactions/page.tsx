@@ -1,4 +1,4 @@
-'use client';
+'use client'; // Indicates that this file is for client-side rendering in Next.js
 
 import { useEffect, useState } from 'react';
 import { DataTable } from '@/components/dataTable';
@@ -14,8 +14,9 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from '@/components/ui/dropdown-menu';
-import withAuth from '@/app/detail/path/to/withAuth'
+import withAuth from '@/app/detail/path/to/withAuth'; // Higher-order component for authentication
 
+// Types for component properties and the Payment data structure
 type Props = {};
 
 type Payment = {
@@ -28,11 +29,12 @@ type Payment = {
   action: string;
 };
 
- function TransactionsPage({}: Props) {
-  const [data, setData] = useState<Payment[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+// Main component for the transactions page
+function TransactionsPage({}: Props) {
+  const [data, setData] = useState<Payment[]>([]); // State for storing transaction data
+  const [loading, setLoading] = useState<boolean>(true); // State for managing loading status
 
-  // Fetch data from backend
+  // Fetch transaction data from the backend when the component mounts
   useEffect(() => {
     const fetchData = async () => {
       setLoading(true);
@@ -40,16 +42,18 @@ type Payment = {
         const response = await fetch('/api/transactions');
         if (!response.ok) throw new Error('Failed to fetch data');
         const result = await response.json();
-        setData(result);
+        setData(result); // Update state with fetched data
       } catch (err: any) {
+        // Log error if API request fails
         console.error(err.message || 'An error occurred');
       } finally {
-        setLoading(false);
+        setLoading(false); // Set loading to false when request completes
       }
     };
     fetchData();
-  }, []);
+  }, []); // Empty dependency array to ensure this only runs on component mount
 
+  // Defines the column structure for the data table
   const columns: ColumnDef<Payment>[] = [
     {
       accessorKey: 'name',
@@ -87,7 +91,7 @@ type Payment = {
       ),
     },
     {
-      accessorKey: 'action',
+      accessorKey: 'action', // Column for action dropdown menu
       header: '',
       cell: ({ row }) => (
         <div>
@@ -113,12 +117,11 @@ type Payment = {
 
   return (
     <div className='flex flex-col gap-5 w-full'>
-      <PageTitle title='Transactions' />
-      <DataTable columns={columns} data={data} />
-      {/* {loading && <p>Loading transactions...</p>} */}
+      <PageTitle title='Transactions' /> {/* Renders the page title */}
+      <DataTable columns={columns} data={data} /> 
     </div>
   );
 }
 
-
-export default withAuth(TransactionsPage)
+// Export the component with authentication protection
+export default withAuth(TransactionsPage);

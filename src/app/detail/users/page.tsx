@@ -1,9 +1,9 @@
-'use client';
+'use client'; // Specifies client-side rendering
 
 import React, { useState, useEffect } from 'react';
-import { DataTable } from '@/components/dataTable';
-import PageTitle from '@/components/ui/pageTitle';
-import { ColumnDef } from '@tanstack/react-table';
+import { DataTable } from '@/components/dataTable'; // Custom DataTable component
+import PageTitle from '@/components/ui/pageTitle'; // Custom title component
+import { ColumnDef } from '@tanstack/react-table'; // Column definitions for table
 import { HiViewGridAdd } from "react-icons/hi";
 import {
   DropdownMenu,
@@ -12,9 +12,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
-} from '@/components/ui/dropdown-menu';
-import withAuth from '@/app/detail/path/to/withAuth';
+} from '@/components/ui/dropdown-menu'; // UI components for dropdown menu
+import withAuth from '@/app/detail/path/to/withAuth'; // Higher-order component for authentication
 
+// Define types for component props and data
 type Props = {};
 
 type Payment = {
@@ -27,34 +28,38 @@ type Payment = {
   action: string;
 };
 
+// Main component for displaying users data
 function UsersPage({}: Props): JSX.Element {
-  const [data, setData] = useState<Payment[]>([]);
+  const [data, setData] = useState<Payment[]>([]); // State to hold fetched data
   
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await fetch('/api/users'); // URL to be replaced with actual API endpoint
+        const response = await fetch('/api/users'); // API endpoint (to be replaced with actual URL)
         const result = await response.json();
-        setData(result);
+        setData(result); // Update state with fetched data
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
 
-    fetchData();
+    fetchData(); // Fetch data on component mount
   }, []);
 
+  // Define columns for DataTable
   const columns: ColumnDef<Payment>[] = [
     {
       accessorKey: "name",
       header: "Name",
       cell: ({ row }) => (
         <div className='flex gap-2 items-center'>
-          <img className='h-10 w-10'
+          {/* User avatar from DiceBear */}
+          <img
+            className='h-10 w-10'
             src={`https://api.dicebear.com/9.x/lorelei/svg?seed=${row.getValue("name")}`}
             alt='user-image'
           />
-          <p className='hidden md:block'>{row.getValue("name")}</p>
+          <p className='hidden md:block'>{row.getValue("name")}</p> {/* Display name on medium+ screens */}
         </div>
       )
     },
@@ -63,25 +68,19 @@ function UsersPage({}: Props): JSX.Element {
       header: "Email",
       cell: ({ row }) => (
         <div className="text-ellipsis">
-          <p className="truncate w-20 md:w-full">{row.getValue("email")}</p>
+          <p className="truncate w-20 md:w-full">{row.getValue("email")}</p> {/* Truncated email display */}
         </div>
       )
     },
-    {
-      accessorKey: "id",
-      header: "User Id",
-    },
-    {
-      accessorKey: "trades",
-      header: "Total Trades",
-    },
+    { accessorKey: "id", header: "User Id" }, // User ID column
+    { accessorKey: "trades", header: "Total Trades" }, // Total trades column
     {
       accessorKey: "wallet",
       header: "Wallet Balance",
       cell: ({ row }) => (
         <div className='flex items-center w-full'>
           <div>$</div>
-          <p>{row.getValue("wallet")}</p>
+          <p>{row.getValue("wallet")}</p> {/* Display wallet balance with currency symbol */}
         </div>
       )
     },
@@ -112,11 +111,11 @@ function UsersPage({}: Props): JSX.Element {
 
   return (
     <div className='flex flex-col gap-5 w-full'>
-      <PageTitle title="Users" />
-      <DataTable columns={columns} data={data} />
+      <PageTitle title="Users" /> {/* Page title */}
+      <DataTable columns={columns} data={data} /> {/* Data table with defined columns */}
     </div>
   );
 }
 
-// Wrap the UsersPage component with the withAuth HOC for route protection
+
 export default withAuth(UsersPage);

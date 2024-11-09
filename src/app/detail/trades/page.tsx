@@ -1,4 +1,4 @@
-'use client';
+'use client'; // Declares this file as client-side for a Next.js environment
 
 import { useEffect, useState } from 'react';
 import { RevenueInflow } from '@/components/revenueInflow';
@@ -9,8 +9,9 @@ import React from 'react';
 import { MoreHorizontal, Check, CheckCheck, X, Loader, CircleHelp } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { TradeDataTable } from '@/components/tradeDataTable';
-import withAuth from '@/app/detail/path/to/withAuth'
+import withAuth from '@/app/detail/path/to/withAuth';
 
+// Handlers for various actions triggered from the Dropdown menu
 const handleViewTrades = (id: string) => {
   alert(`Viewing trades for id: ${id}`);
 };
@@ -23,6 +24,7 @@ const handleViewPaymentDetails = (id: string) => {
   alert(`Viewing payment details for id: ${id}`);
 };
 
+// Types for component properties and data structure
 type Props = {};
 
 type Payment = {
@@ -36,27 +38,31 @@ type Payment = {
   time: string;
 };
 
- function TradesPage({}: Props) {
-  const [data, setData] = useState<Payment[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+// Main component for the trades page
+function TradesPage({}: Props) {
+  const [data, setData] = useState<Payment[]>([]); // Stores fetched data for table display
+  const [loading, setLoading] = useState<boolean>(true); // Manages loading state
 
   useEffect(() => {
+    // Function to fetch trades data from API and update state
     const fetchData = async () => {
-      setLoading(true);
+      setLoading(true); // Indicates loading start
       try {
         const response = await fetch('/api/trades');
         if (!response.ok) throw new Error('Failed to fetch data');
         const result = await response.json();
         setData(result);
       } catch (err: any) {
+        // Logs error if API call fails
         console.error(err.message || 'An error occurred');
       } finally {
-        setLoading(false);
+        setLoading(false); // Ends loading state
       }
     };
     fetchData();
-  }, []);
+  }, []); // Empty dependency array means this runs once when component mounts
 
+  // Defines column structure and renders specific data cells for the trade data table
   const columns: ColumnDef<Payment>[] = [
     { accessorKey: 'id', header: 'User Id' },
     {
@@ -76,7 +82,7 @@ type Payment = {
       cell: ({ row }) => <div>{row.getValue('status')}</div>
     },
     {
-      accessorKey: 'status',
+      accessorKey: 'status', // Displays an icon based on payment status
       header: '',
       cell: ({ row }) => {
         const status = row.getValue('status');
@@ -103,7 +109,7 @@ type Payment = {
       }
     },
     {
-      accessorKey: 'action',
+      accessorKey: 'action', // Renders the dropdown menu with action buttons for each row
       header: '',
       cell: ({ row }) => {
         const userId = row.getValue('id');
@@ -141,11 +147,11 @@ type Payment = {
 
   return (
     <div className='flex flex-col gap-5 w-full'>
-      <PageTitle title='Trades' />
-      <TradeDataTable columns={columns} data={data} />
+      <PageTitle title='Trades' /> {/* Page title */}
+      <TradeDataTable columns={columns} data={data} /> 
     </div>
   );
 }
 
 
-export default withAuth(TradesPage)
+export default withAuth(TradesPage);
